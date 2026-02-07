@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="25" styleClass="content-area" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.parking.controller.ParkingSpotsController">
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: linear-gradient(to right, #8b5cf6, #6366f1); -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.3), 15, 0, 0, 5); -fx-padding: 25;">
+        <VBox spacing="5">
+            <Label text="🅿️ Zones &amp; Places" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;" />
+            <Label text="Visualisez et gérez l'occupation du parking" style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 14px;" />
+        </VBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <HBox spacing="10">
+            <Button fx:id="btnAddZone" text="➕ Ajouter Zone" style="-fx-background-color: white; -fx-text-fill: #6366f1; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 1);" onAction="#handleAddZone" />
+            <Button fx:id="btnAddSpots" text="➕ Ajouter Places" style="-fx-background-color: rgba(255,255,255,0.2); -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-border-color: rgba(255,255,255,0.5); -fx-border-radius: 8;" onAction="#handleAddSpots" />
+        </HBox>
+    </HBox>
+
+    <HBox fx:id="statsContainer" spacing="20">
+        <!-- Contenu dynamique chargé par le contrôleur -->
+    </HBox>
+
+    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: #e3e6f0; -fx-border-radius: 5;" VBox.vgrow="ALWAYS">
+        <FlowPane fx:id="spotsFlowPane" hgap="10" vgap="10" style="-fx-padding: 15;">
+            <!-- Les places seront injectées ici dynamiquement -->
+        </FlowPane>
+    </ScrollPane>
+</VBox>

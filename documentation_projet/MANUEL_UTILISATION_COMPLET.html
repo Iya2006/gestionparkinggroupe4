@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manuel d'Utilisation - Parking Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #6366f1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #334155;
+            background: var(--light);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: var(--dark);
+            font-size: 2.5rem;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-top: 3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 24px;
+            background: var(--secondary);
+            margin-right: 12px;
+            border-radius: 4px;
+        }
+
+        h3 {
+            color: #475569;
+            margin-top: 1.5rem;
+            font-weight: 600;
+        }
+
+        .step {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .step strong {
+            color: var(--dark);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .placeholder-img {
+            width: 100%;
+            height: 350px;
+            background: #e2e8f0;
+            border: 2px dashed #94a3b8;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .note {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            color: #92400e;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Manuel d'Utilisation Complet</h1>
+        <p>Ce document décrit pas à pas l'utilisation du logiciel de gestion de parking <strong>Parking Management
+                System</strong> version Premium.</p>
+
+        <h2>1. Connexion (Login)</h2>
+        <div class="step">
+            <strong>Étape 1 : S'identifier</strong>
+            Lancez l'application. Entrez votre nom d'utilisateur et votre mot de passe fourni par l'administrateur.
+            <div class="placeholder-img">📸 Capture Écran de Connexion</div>
+        </div>
+
+        <h2>2. Tableau de Bord (Dashboard)</h2>
+        <p>Une fois connecté, vous arrivez sur le tableau de bord principal. C'est le centre de contrôle.</p>
+        <div class="placeholder-img">📸 Capture Tableau de Bord Global</div>
+        <ul>
+            <li><strong>Revenu Aujourd'hui :</strong> Montant total encaissé depuis minuit.</li>
+            <li><strong>Véhicules Actifs :</strong> Nombre de véhicules actuellement garés.</li>
+            <li><strong>Places Libres :</strong> Disponibilité en temps réel.</li>
+        </ul>
+
+        <h2>3. Entrée d'un Véhicule</h2>
+        <div class="step">
+            <strong>Procédure d'Entrée</strong>
+            <ol>
+                <li>Cliquez sur le menu <strong>"Entrée Véhicule"</strong>.</li>
+                <li>Saisissez l'immatriculation (ex: <code>AA-223-BB</code>).</li>
+                <li>Sélectionnez le type de véhicule (Voiture, Camion, etc.).</li>
+                <li>Le système attribue automatiquement une place (ou choisissez manuellement).</li>
+                <li>Cliquez sur <strong>"Valider Entrée"</strong>. Un ticket est généré.</li>
+            </ol>
+            <div class="placeholder-img">📸 Capture Formulaire Entrée</div>
+        </div>
+
+        <h2>4. Sortie et Paiement</h2>
+        <div class="step">
+            <strong>Procédure de Sortie (Nouveau Système Premium)</strong>
+            <ol>
+                <li>Allez dans le menu <strong>"Sortie Véhicule"</strong>.</li>
+                <li>Utilisez la barre de recherche pour trouver la plaque d'immatriculation.</li>
+                <li>Sélectionnez le véhicule dans la liste.</li>
+                <li>Les détails s'affichent à droite (Heure d'entrée, Durée, Montant Dû).</li>
+                <li>Cliquez sur <strong>"Procéder au Paiement"</strong> pour valider la sortie et libérer la place.</li>
+            </ol>
+            <div class="note">
+                ℹ️ <strong>Note :</strong> Le montant est calculé automatiquement en temps réel selon les règles
+                tarifaires actives.
+            </div>
+            <div class="placeholder-img">📸 Capture Interface de Sortie</div>
+        </div>
+
+        <h2>5. Gestion des Tarifs (Admin Uniquement)</h2>
+        <p>Permet de configurer les règles de tarification intelligentes.</p>
+        <div class="step">
+            <strong>Modifier un Palier</strong>
+            <ol>
+                <li>Allez dans <strong>"Gestion Tarifs"</strong>.</li>
+                <li>Repérez la carte du type de véhicule (ex: Voiture).</li>
+                <li>Cliquez sur <strong>"Modifier"</strong> à côté d'un palier ou <strong>"(+) Ajouter"</strong>.</li>
+                <li>Définissez la plage horaire (ex: 0 à 60 min) et le prix.</li>
+                <li>Sauvegardez. Le changement est immédiat pour les prochains calculs.</li>
+            </ol>
+            <div class="placeholder-img">📸 Capture Page Gestion Tarifs</div>
+        </div>
+
+        <footer>
+            &copy; 2026 - Parking Management System - Documentation Officielle
+    </div>
+    </div>
+</body>
+
+</html>

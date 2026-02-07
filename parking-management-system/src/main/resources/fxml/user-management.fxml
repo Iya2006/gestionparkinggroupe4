@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background-color: #f8fafc;" 
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.parking.controller.UserManagementController">
+    
+    <VBox spacing="25" style="-fx-background-color: #f8fafc;">
+        <padding>
+            <Insets top="30" right="40" bottom="30" left="40"/>
+        </padding>
+
+        <!-- HEADER PREMIUM -->
+        <VBox spacing="15" style="-fx-background-color: linear-gradient(to right, #8b5cf6 0%, #6366f1 100%); -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(139,92,246,0.3), 15, 0, 0, 5);">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <VBox>
+                    <Label text="👥 GESTION DES UTILISATEURS" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label text="Gérez les accès et permissions du système" style="-fx-font-size: 14px; -fx-text-fill: rgba(255,255,255,0.9);"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="➕ Nouvel Utilisateur" onAction="#handleNewUser" 
+                        style="-fx-background-color: white; -fx-text-fill: #8b5cf6; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 15 30; -fx-background-radius: 12; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 3);"/>
+            </HBox>
+        </VBox>
+
+        <!-- STATISTICS DASHBOARD -->
+        <GridPane hgap="20" vgap="20">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+            </columnConstraints>
+
+            <!-- Total Users -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);" GridPane.columnIndex="0">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="👥" style="-fx-font-size: 32px;"/>
+                    <VBox>
+                        <Label fx:id="totalUsersLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #8b5cf6;"/>
+                        <Label text="Total Utilisateurs" style="-fx-font-size: 13px; -fx-text-fill: #64748b; -fx-font-weight: 600;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Active Users -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);" GridPane.columnIndex="1">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="✅" style="-fx-font-size: 32px;"/>
+                    <VBox>
+                        <Label fx:id="activeUsersLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #10b981;"/>
+                        <Label text="Utilisateurs Actifs" style="-fx-font-size: 13px; -fx-text-fill: #64748b; -fx-font-weight: 600;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Suspended Users -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);" GridPane.columnIndex="2">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="⏸️" style="-fx-font-size: 32px;"/>
+                    <VBox>
+                        <Label fx:id="suspendedUsersLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #f59e0b;"/>
+                        <Label text="Utilisateurs Suspendus" style="-fx-font-size: 13px; -fx-text-fill: #64748b; -fx-font-weight: 600;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- New Users This Month -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);" GridPane.columnIndex="3">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="📅" style="-fx-font-size: 32px;"/>
+                    <VBox>
+                        <Label fx:id="newUsersLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #3b82f6;"/>
+                        <Label text="Nouveaux ce mois" style="-fx-font-size: 13px; -fx-text-fill: #64748b; -fx-font-weight: 600;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </GridPane>
+
+        <!-- FILTERS & SEARCH BAR -->
+        <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);">
+            <Label text="🔍" style="-fx-font-size: 20px;"/>
+            <TextField fx:id="searchField" promptText="Rechercher un utilisateur..." prefWidth="300" 
+                      style="-fx-background-color: #f1f5f9; -fx-background-radius: 10; -fx-padding: 12 20; -fx-font-size: 14px; -fx-border-width: 0;"/>
+            
+            <Label text="Rôle:" style="-fx-font-weight: bold; -fx-text-fill: #475569;"/>
+            <ComboBox fx:id="roleFilter" prefWidth="180" style="-fx-background-radius: 8;"/>
+            
+            <Label text="Statut:" style="-fx-font-weight: bold; -fx-text-fill: #475569;"/>
+            <ComboBox fx:id="statusFilter" prefWidth="150" style="-fx-background-radius: 8;"/>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <Button text="🔄 Actualiser" onAction="#handleRefresh" 
+                   style="-fx-background-color: #8b5cf6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        </HBox>
+
+        <!-- USERS CARDS CONTAINER -->
+        <VBox spacing="15" VBox.vgrow="ALWAYS">
+            <Label text="👤 Utilisateurs" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+            <FlowPane fx:id="usersContainer" hgap="20" vgap="20" style="-fx-padding: 10;" VBox.vgrow="ALWAYS"/>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

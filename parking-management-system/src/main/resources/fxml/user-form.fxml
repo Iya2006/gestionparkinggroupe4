@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.image.ImageView?>
+
+<StackPane style="-fx-background-color: transparent;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.parking.controller.UserFormController">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- Main Card with Shadow -->
+    <VBox spacing="0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 15, 0, 0, 4); -fx-min-width: 450;">
+        
+        <!-- Header with Gradient -->
+        <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: linear-gradient(to right, #8b5cf6, #6366f1); -fx-background-radius: 15 15 0 0; -fx-padding: 20;">
+            <StackPane>
+                <Label fx:id="defaultIcon" text="👤" style="-fx-font-size: 24px; -fx-text-fill: white;"/>
+                <ImageView fx:id="photoPreview" fitHeight="50" fitWidth="50" preserveRatio="true" style="-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0, 0, 2);"/>
+            </StackPane>
+            
+            <VBox HBox.hgrow="ALWAYS">
+                <Label fx:id="titleLabel" text="Nouvel Utilisateur" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Label text="Veuillez remplir les informations" style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.8);"/>
+            </VBox>
+            
+            <Button text="📷" onAction="#handleChoosePhoto" 
+                    style="-fx-background-color: rgba(255,255,255,0.2); -fx-text-fill: white; -fx-background-radius: 50; -fx-cursor: hand;">
+                <tooltip>
+                    <Tooltip text="Choisir une photo"/>
+                </tooltip>
+            </Button>
+        </HBox>
+
+        <!-- Form Content -->
+        <VBox spacing="20" style="-fx-padding: 25;">
+            
+            <!-- Identity Section -->
+            <VBox spacing="10">
+                <Label text="Informations de connexion" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94a3b8;"/>
+                <GridPane vgap="15" hgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50" />
+                        <ColumnConstraints percentWidth="50" />
+                    </columnConstraints>
+                    
+                    <VBox spacing="5" GridPane.columnIndex="0">
+                        <Label text="Identifiant" style="-fx-font-weight: bold; -fx-text-fill: #475569;"/>
+                        <TextField fx:id="identifiantField" promptText="ex: j.dupont" style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-padding: 10; -fx-border-width: 0;"/>
+                    </VBox>
+                    
+                    <VBox spacing="5" GridPane.columnIndex="1">
+                        <Label fx:id="passwordLabel" text="Mot de passe" style="-fx-font-weight: bold; -fx-text-fill: #475569;"/>
+                        <PasswordField fx:id="passwordField" promptText="••••••••" style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-padding: 10; -fx-border-width: 0;"/>
+                    </VBox>
+                </GridPane>
+            </VBox>
+
+            <Separator style="-fx-opacity: 0.3;"/>
+
+            <!-- Personal Info Section -->
+            <VBox spacing="10">
+                <Label text="Informations personnelles" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94a3b8;"/>
+                <GridPane vgap="15" hgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50" />
+                        <ColumnConstraints percentWidth="50" />
+                    </columnConstraints>
+                    
+                    <VBox spacing="5" GridPane.columnIndex="0">
+                        <Label text="Nom" style="-fx-font-weight: bold; -fx-text-fill: #475569;"/>
+                        <TextField fx:id="nomField" promptText="ex: Dupont" style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-padding: 10; -fx-border-width: 0;"/>
+                    </VBox>
+                    
+                    <VBox spacing="5" GridPane.columnIndex="1">
+                        <Label text="Prénom" style="-fx-font-weight: bold; -fx-text-fill: #475569;"/>
+                        <TextField fx:id="prenomField" promptText="ex: Jean" style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-padding: 10; -fx-border-width: 0;"/>
+                    </VBox>
+                </GridPane>
+            </VBox>
+
+            <Separator style="-fx-opacity: 0.3;"/>
+
+            <!-- Role & Status Section -->
+            <VBox spacing="10">
+                <Label text="Permissions &amp; Accès" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94a3b8;"/>
+                <GridPane vgap="15" hgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50" />
+                        <ColumnConstraints percentWidth="50" />
+                    </columnConstraints>
+                    
+                    <VBox spacing="5" GridPane.columnIndex="0">
+                        <Label text="Rôle" style="-fx-font-weight: bold; -fx-text-fill: #475569;"/>
+                        <ComboBox fx:id="roleCombo" maxWidth="Infinity" promptText="Sélectionner..." style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-padding: 4; -fx-border-width: 0;"/>
+                    </VBox>
+                    
+                    <VBox spacing="5" GridPane.columnIndex="1">
+                        <Label text="Statut" style="-fx-font-weight: bold; -fx-text-fill: #475569;"/>
+                        <ComboBox fx:id="statutCombo" maxWidth="Infinity" promptText="Sélectionner..." style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-padding: 4; -fx-border-width: 0;"/>
+                    </VBox>
+                </GridPane>
+            </VBox>
+
+        </VBox>
+
+        <!-- Footer Actions -->
+        <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-background-color: #f8fafc; -fx-background-radius: 0 0 15 15; -fx-padding: 20; -fx-border-color: #e2e8f0; -fx-border-width: 1 0 0 0;">
+            <Button fx:id="btnCancel" text="Annuler" onAction="#handleCancel" 
+                    style="-fx-background-color: white; -fx-text-fill: #64748b; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10 20; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            
+            <Button fx:id="btnSave" text="Enregistrer" onAction="#handleSave" 
+                    style="-fx-background-color: #8b5cf6; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 10 20; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, rgba(139,92,246,0.4), 10, 0, 0, 4); -fx-cursor: hand;"/>
+        </HBox>
+
+    </VBox>
+</StackPane>

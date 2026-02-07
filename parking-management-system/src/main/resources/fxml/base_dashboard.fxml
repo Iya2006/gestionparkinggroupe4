@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.parking.controller.BaseDashboardController">
+
+    <left>
+        <BorderPane styleClass="sidebar" prefWidth="280">
+            <center>
+                <VBox spacing="10">
+                    <VBox style="-fx-padding: 30 20 10 20; -fx-alignment: CENTER;" spacing="10">
+                        <javafx.scene.image.ImageView fx:id="appLogoView" fitHeight="60" fitWidth="60" preserveRatio="true"/>
+                        <Label fx:id="appNameLabel" text="Parking Management"
+                               style="-fx-font-size: 22px; -fx-text-fill: white; -fx-font-weight: bold; -fx-wrap-text: true; -fx-text-alignment: CENTER;" />
+                        <Label text="Système de Gestion"
+                               style="-fx-text-fill: #bdc3c7;" />
+                    </VBox>
+
+                    <Separator />
+
+                    <VBox fx:id="menuContainer"
+                          spacing="5"
+                          style="-fx-padding: 10;" />
+                </VBox>
+            </center>
+            
+            <bottom>
+                <VBox style="-fx-padding: 0 0 20 0;">
+                    <Separator />
+                    <Button text=" Déconnexion"
+                            prefWidth="280"
+                            styleClass="sidebar-button"
+                            onAction="#handleLogout">
+                        <graphic>
+                            <FontAwesomeIconView glyphName="SIGN_OUT"
+                                                 size="18"
+                                                 fill="#e74c3c" />
+                        </graphic>
+                    </Button>
+                </VBox>
+            </bottom>
+        </BorderPane>
+    </left>
+
+    <top>
+        <VBox styleClass="header">
+            <children>
+                <HBox alignment="CENTER_LEFT"
+                      spacing="20"
+                      style="-fx-padding: 15;">
+                    <Label fx:id="welcomeLabel"
+                           style="-fx-font-size: 20px;" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label fx:id="roleLabel"
+                           style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;" />
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+
+    <center>
+        <StackPane fx:id="contentArea"
+                   styleClass="content-area">
+            <children>
+                <Label text="Sélectionnez une option dans le menu"
+                       style="-fx-font-size: 24px; -fx-text-fill: #95a5a6;" />
+            </children>
+        </StackPane>
+    </center>
+
+</BorderPane>

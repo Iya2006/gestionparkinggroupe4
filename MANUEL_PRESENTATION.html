@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation & Présentation - PMS Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --text: #334155;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background: var(--dark);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            color: white;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 1rem;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 4rem;
+            max-width: 1000px;
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 1rem; color: var(--dark); }
+        h2 { font-size: 2rem; margin-top: 3rem; color: var(--primary-dark); border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+        h3 { font-size: 1.5rem; margin-top: 2rem; color: var(--text); }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            background: #e0e7ff;
+            color: var(--primary);
+        }
+
+        /* Image Placeholder */
+        .img-placeholder {
+            width: 100%;
+            height: 400px;
+            background: #f1f5f9;
+            border: 3px dashed #cbd5e1;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem 0;
+            position: relative;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .img-placeholder:hover {
+            border-color: var(--primary);
+            background: #eef2ff;
+        }
+
+        .img-placeholder::after {
+            content: "📸 INSÉRER SCREENSHOT ICI";
+            font-size: 1.2rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        /* Logic Diagram */
+        .logic-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #a5b4fc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+        
+        .db-schema {
+            background: #ecfdf5;
+            border: 1px solid #10b981;
+            padding: 1rem;
+            border-radius: 8px;
+            color: #064e3b;
+            font-family: monospace;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo">PARKING MANAGER PRO</div>
+        <a href="#intro" class="nav-item active">Introduction</a>
+        <a href="#pricing" class="nav-item">Gestion des Tarifs (Nouveau)</a>
+        <a href="#logic" class="nav-item">Logique de Calcul</a>
+        <a href="#database" class="nav-item">Base de Données</a>
+        <a href="#usage" class="nav-item">Manuel Utilisateur</a>
+    </nav>
+
+    <div class="main-content">
+        
+        <section id="intro">
+            <span class="badge">Version 2.0 - Premium Refactor</span>
+            <h1>Présentation Technique</h1>
+            <p class="lead">Guide complet de la refonte du module de tarification pour le Parking Management System.</p>
+            
+            <div class="card">
+                <h3>🚀 Ce qui a changé</h3>
+                <ul>
+                    <li>Suppression complète de l'ancien système "Tarifs simples".</li>
+                    <li>Adoption d'un modèle <strong>"Professional Pricing Tier"</strong> (Standards Aéroportuaires).</li>
+                    <li>Synchronisation <strong>Temps Réel</strong> avec la base de données (Table <code>pricing_tiers</code>).</li>
+                    <li>Calcul au <strong>millième de centime</strong> avec <code>BigDecimal</code> pour la précision financière.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="pricing">
+            <h2>Gestion des Tarifs</h2>
+            <p>L'interface a été entièrement repensée pour permettre une flexibilité totale. Nous ne définissons plus un "prix fixe", mais des règles intelligentes.</p>
+            
+            <div class="img-placeholder" title="Insérer une capture de l'écran principal 'Gestion Tarifs'"></div>
+            <p><em>Figure 1: Tableau de bord des tarifs par type de véhicule.</em></p>
+
+            <h3>Le Formulaire de Configuration (Expliqué)</h3>
+            <p>Le formulaire peut sembler complexe car il est puissant. Voici comment le lire :</p>
+            
+            <div class="img-placeholder" title="Insérer une capture du Formulaire Modal"></div>
+
+            <div class="card">
+                <div class="logic-step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <strong>Plage de Durée (Duration Range)</strong><br>
+                        Définit QUAND ce tarif s'applique. <br>
+                        <em>Ex: De 0 à 60 min (Première heure) ou De 61 à ∞ (Reste du temps).</em>
+                    </div>
+                </div>
+                <div class="logic-step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <strong>Type de Tarif (Flat vs Hourly)</strong><br>
+                        <ul>
+                            <li><strong>FLAT (Forfait) :</strong> Prix fixe peu importe la durée exacte dans la plage (ex: 5000 GNF pour la 1ère heure).</li>
+                            <li><strong>HOURLY (Horaire) :</strong> Prix multiplié par le temps (ex: 3000 GNF * 1.5 heures).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="logic-step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <strong>Plafond & Grâce</strong><br>
+                        Définit le montant maximum par jour (pour éviter des factures de 1 million) et le temps gratuit au début (15 min standard).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="logic">
+            <h2>🧠 Logique du Moteur de Calcul (PricingEngine)</h2>
+            <p>C'est ici que réside "l'intelligence" du système. Lorsque une voiture sort, le système ne fait pas juste <code>Prix x Heure</code>. Il suit un algorithme :</p>
+
+            <div class="code-block">
+                // Algorithme Simplifié (Pseudo-code)<br>
+                1. Calculer Durée Totale (ex: 150 min)<br>
+                2. Vérifier Période de Grâce (Si < 15 min -> 0 GNF)<br>
+                3. Récupérer les Paliers (Tiers) pour ce véhicule<br>
+                4. Pour chaque Palier :<br>
+                &nbsp;&nbsp; - Combien de minutes le véhicule a passé dans ce palier ?<br>
+                &nbsp;&nbsp; - Appliquer le tarif (Forfait ou Horaire)<br>
+                &nbsp;&nbsp; - Ajouter au Total<br>
+                5. Vérifier le Plafond Journalier (Daily Max)<br>
+                6. RETOURNER PRIX FINAL
+            </div>
+
+            <h3>Exemple Concret (Pour le Professeur)</h3>
+            <p>Une voiture reste <strong>2h30 (150 minutes)</strong>.</p>
+            <ul>
+                <li><strong>Palier 1 (0-60 min) :</strong> Forfait 5000 GNF. (Reste 90 min)</li>
+                <li><strong>Palier 2 (61+ min) :</strong> 3000 GNF/h. Le client consomme 90 min (1.5h).<br>
+                Calcul : 1.5 * 3000 = 4500 GNF.</li>
+                <li><strong>TOTAL :</strong> 5000 + 4500 = <strong>9 500 GNF</strong>.</li>
+            </ul>
+        </section>
+
+        <section id="database">
+            <h2>Architecture de Données</h2>
+            <p>Preuve technique que l'ancienne table n'est plus utilisée :</p>
+            
+            <div class="db-schema">
+                TABLE: pricing_tiers (NOUVEAU)<br>
+                ------------------------------<br>
+                PK id_tier<br>
+                FK id_vehicle_type<br>
+                -- Cœur du système --<br>
+                duration_from_minutes (INT)<br>
+                duration_to_minutes (INT)<br>
+                rate_amount (DECIMAL)<br>
+                rate_type (ENUM)<br>
+                daily_maximum (DECIMAL)<br>
+                grace_period (INT)
+            </div>
+            
+            <p>Cette structure permet de stocker plusieurs règles pour un seul type de véhicule (One-to-Many), contrairement à l'ancienne table qui était One-to-One (trop simple).</p>
+        </section>
+
+        <section id="usage">
+            <h2>Manuel Utilisateur Rapide</h2>
+            
+            <div class="card">
+                <h3>Comment ajouter un nouveau prix ?</h3>
+                <ol>
+                    <li>Aller dans le menu <strong>Gestion Tarifs</strong>.</li>
+                    <li>Cliquer sur le bouton <strong>(+) Ajouter</strong> sur la carte du véhicule concerné.</li>
+                    <li>Remplir le formulaire :
+                        <ul>
+                            <li><strong>Nom :</strong> "Nuit" ou "Week-end"</li>
+                            <li><strong>Plage :</strong> De quand à quand ?</li>
+                            <li><strong>Prix :</strong> Combien ?</li>
+                        </ul>
+                    </li>
+                    <li>Cliquer sur <strong>Enregistrer</strong>. C'est immédiat.</li>
+                </ol>
+            </div>
+        </section>
+
+        <footer>
+            <p style="text-align: center; color: #94a3b8; margin-top: 4rem;">
+                © 2026 Parking Management System - Documentation Générée Automatiquement
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Simple Interaction for Sidebar
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

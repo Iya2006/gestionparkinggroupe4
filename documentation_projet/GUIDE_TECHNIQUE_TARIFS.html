@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Technique - Calcul des Tarifs</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --code-bg: #1e293b;
+            --code-text: #a5b4fc;
+            --light: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #fff;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+            margin-top: 3rem;
+        }
+
+        .algorithm-box {
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .algorithm-step {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .comment {
+            color: #64748b;
+            font-style: italic;
+        }
+
+        .example-box {
+            background: #ecfdf5;
+            border: 1px solid #10b981;
+            padding: 1.5rem;
+            border-radius: 8px;
+            color: #064e3b;
+            margin: 2rem 0;
+        }
+
+        .example-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #cbd5e1;
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+        }
+
+        .highlight {
+            color: #d97706;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Calcul Détaillé des Tarifs 💶</h1>
+    <p>Ce document explique la logique mathématique (algorithme) utilisée par le <strong>PricingEngine</strong> pour
+        calculer le montant dû par un client lors de sa sortie.</p>
+
+    <h2>1. Principe de Fonctionnement</h2>
+    <p>Le système n'utilise pas un simple taux horaire unique. Il utilise une approche par <strong>Paliers
+            (Tiers)</strong>, similaire aux parkings d'aéroports ou centres commerciaux modernes. Cela permet une
+        tarification flexible et juste.</p>
+
+    <h3>Les Règles de Base :</h3>
+    <ul>
+        <li><strong>Période de Grâce :</strong> Les premières minutes (ex: 15 min) sont toujours gratuites.</li>
+        <li><strong>Paliers Multiples :</strong> Le prix change selon la durée (ex: cher la 1ère heure, moins cher
+            ensuite).</li>
+        <li><strong>Mode de Calcul :</strong>
+            <ul>
+                <li><em>FLAT (Forfait)</em> : Prix fixe pour la plage (ex: 5000 GNF pour 1h).</li>
+                <li><em>HOURLY (Horaire)</em> : Prix proportionnel au temps passé (ex: 3000 GNF * 1.5h).</li>
+            </ul>
+        </li>
+        <li><strong>Plafond Journalier (Daily Cap) :</strong> Le client ne paiera jamais plus qu'un certain montant par
+            24h (ex: Max 25 000 GNF/jour).</li>
+    </ul>
+
+    <h2>2. L'Algorithme (Pseudo-Code)</h2>
+    <div class="algorithm-box">
+        <span class="comment">// Entrée : Durée totale en minutes (ex: 150 min)</span><br>
+        <span class="algorithm-step">SI durée < grace_period ALORS RETOURNER 0</span><br>
+                <span class="algorithm-step">SINON</span><br>
+                <span class="algorithm-step">&nbsp;&nbsp;Initialiser Montant_Total = 0</span><br>
+                <span class="algorithm-step">&nbsp;&nbsp;POUR CHAQUE palier (Tier) DU véhicule FAIRE :</span><br>
+                <span class="algorithm-step">&nbsp;&nbsp;&nbsp;&nbsp;Calculer temps passé DANS ce palier</span><br>
+                <span class="algorithm-step">&nbsp;&nbsp;&nbsp;&nbsp;SI temps > 0 ALORS</span><br>
+                <span class="algorithm-step">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SI Type == FLAT : Ajouter Prix_Forfait
+                    au Montant_Total</span><br>
+                <span class="algorithm-step">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SI Type == HOURLY : Ajouter (Temps /
+                    60) * Prix_Heure</span><br>
+                <span class="algorithm-step">&nbsp;&nbsp;&nbsp;&nbsp;FIN SI</span><br>
+                <span class="algorithm-step">&nbsp;&nbsp;FIN POUR</span><br>
+                <span class="algorithm-step">&nbsp;&nbsp;</span><br>
+                <span class="algorithm-step">&nbsp;&nbsp;SI Montant_Total > Plafond_Journalier ALORS</span><br>
+                <span class="algorithm-step">&nbsp;&nbsp;&nbsp;&nbsp;Montant_Total = Plafond_Journalier</span><br>
+                <span class="algorithm-step">&nbsp;&nbsp;FIN SI</span><br>
+                <span class="algorithm-step">&nbsp;&nbsp;</span><br>
+                <span class="algorithm-step">&nbsp;&nbsp;RETOURNER Montant_Total (Arrondi aux 100 GNF près)</span><br>
+    </div>
+
+    <h2>3. Exemple Concret</h2>
+    <div class="example-box">
+        <span class="example-title">Scénario : Une Voiture reste 2h30 (150 minutes)</span>
+
+        <p><strong>Configuration en Base de Données :</strong></p>
+        <table>
+            <tr>
+                <th>Palier</th>
+                <th>Plage (Min)</th>
+                <th>Prix</th>
+                <th>Type</th>
+            </tr>
+            <tr>
+                <td>P1 (Base)</td>
+                <td>0 - 60</td>
+                <td>5 000 GNF</td>
+                <td>FLAT (Forfait)</td>
+            </tr>
+            <tr>
+                <td>P2 (Standard)</td>
+                <td>61 - 180</td>
+                <td>3 000 GNF</td>
+                <td>HOURLY (Par Heure)</td>
+            </tr>
+        </table>
+
+        <p><strong>Le Calcul pas à pas :</strong></p>
+        <ol>
+            <li><strong>Durée Totale :</strong> 150 minutes.</li>
+            <li><strong>Palier 1 (0-60 min) :</strong> Le véhicule a consommé les 60 minutes complètes.<br>
+                -> Coût : <span class="highlight">5 000 GNF</span> (Forfait).<br>
+                -> Reste à payer : 150 - 60 = 90 minutes.</li>
+            <li><strong>Palier 2 (61-180 min) :</strong> Il reste 90 minutes (1.5 heures).<br>
+                -> Coût : 1.5 heures * 3 000 GNF = <span class="highlight">4 500 GNF</span>.</li>
+            <li><strong>TOTAL :</strong> 5 000 + 4 500 = <span class="highlight">9 500 GNF</span>.</li>
+        </ol>
+
+        <p><em>Note : Si le plafond journalier était de 8 000 GNF, le client n'aurait payé que 8 000 GNF.</em></p>
+    </div>
+
+    <h2>4. Pourquoi ce système est meilleur ?</h2>
+    <p>L'ancien système linéaire (Prix = Heures * Taux) était injuste pour les très courtes durées ou trop cher pour les
+        longues durées. Ce système par paliers permet d'encourager la rotation (1ère heure chère) ou de fidéliser
+        (heures suivantes moins chères), selon la stratégie commerciale du parking.</p>
+</body>
+
+</html>

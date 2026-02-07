@@ -1,0 +1,9 @@
+target/
+*.class
+.idea/
+.vscode/
+*.log
+*.tmp
+tickets/
+user_photos/
+dependency-reduced-pom.xml

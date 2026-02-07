@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<!-- 
+    Refonte Premium Interface Entrée Véhicule 
+    Design: Card Layout, Gradient Accents, Modern Typography
+-->
+<VBox spacing="20" style="-fx-background-color: #f4f7f6;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.parking.controller.VehicleEntryController">
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <!-- Header Section -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label text="🅿️" style="-fx-font-size: 32px;" />
+        <VBox>
+            <Label text="ENREGISTREMENT VÉHICULE" style="-fx-font-size: 24px; -fx-font-weight: 800; -fx-text-fill: #2c3e50;"/>
+            <Label text="Nouvelle session de stationnement" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <Label fx:id="ticketDateLabel" text="DATE DU JOUR" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #667eea; -fx-background-color: white; -fx-padding: 8 15; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 2);" />
+    </HBox>
+
+    <HBox spacing="30" VBox.vgrow="ALWAYS">
+        <!-- Colonne Gauche: Formulaire (Card Style) -->
+        <VBox style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 5);" HBox.hgrow="ALWAYS" maxWidth="600">
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+            
+            <Label text="📋 Informations Véhicule" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #34495e; -fx-padding: 0 0 20 0;" />
+            
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: white;" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+                <content>
+                    <VBox spacing="20" style="-fx-background-color: white;">
+                        
+                        <!-- Section 1: Identification -->
+                        <VBox spacing="10">
+                            <Label text="IDENTIFICATION" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #bdc3c7;" />
+                            
+                            <GridPane hgap="15" vgap="15">
+                                <columnConstraints>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
+                                </columnConstraints>
+                                
+                                <!-- Plaque -->
+                                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <Label text="Numéro de Plaque *" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                                    <TextField fx:id="licensePlateField" promptText="Ex: RC-1234-A" style="-fx-background-color: #f8f9fa; -fx-border-color: #e0e0e0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 10; -fx-font-size: 14px; -fx-font-weight: bold;" />
+                                </VBox>
+                                
+                                <!-- Type -->
+                                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <Label text="Type de Véhicule *" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                                    <ComboBox fx:id="vehicleTypeCombo" maxWidth="Infinity" style="-fx-background-color: #f8f9fa; -fx-border-color: #e0e0e0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 5; -fx-font-size: 13px;" />
+                                </VBox>
+                            </GridPane>
+                        </VBox>
+
+                        <!-- Separator -->
+                        <Line startX="0" endX="500" style="-fx-stroke: #f1f2f6; -fx-stroke-width: 2;" />
+
+                        <!-- Section 2: Détails -->
+                        <VBox spacing="10">
+                            <Label text="DÉTAILS (OPTIONNEL)" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #bdc3c7;" />
+                            
+                            <GridPane hgap="15" vgap="15">
+                                <columnConstraints>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33" />
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33" />
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33" />
+                                </columnConstraints>
+                                
+                                <VBox spacing="5" GridPane.columnIndex="0">
+                                    <Label text="Marque" style="-fx-text-fill: #7f8c8d;" />
+                                    <TextField fx:id="marqueField" style="-fx-background-color: #f8f9fa; -fx-border-color: #e0e0e0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 8;" />
+                                </VBox>
+                                <VBox spacing="5" GridPane.columnIndex="1">
+                                    <Label text="Modèle" style="-fx-text-fill: #7f8c8d;" />
+                                    <TextField fx:id="modeleField" style="-fx-background-color: #f8f9fa; -fx-border-color: #e0e0e0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 8;" />
+                                </VBox>
+                                <VBox spacing="5" GridPane.columnIndex="2">
+                                    <Label text="Couleur" style="-fx-text-fill: #7f8c8d;" />
+                                    <TextField fx:id="couleurField" style="-fx-background-color: #f8f9fa; -fx-border-color: #e0e0e0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 8;" />
+                                </VBox>
+                            </GridPane>
+                        </VBox>
+
+                        <Line startX="0" endX="500" style="-fx-stroke: #f1f2f6; -fx-stroke-width: 2;" />
+
+                        <!-- Section 3: Propriétaire -->
+                        <VBox spacing="10">
+                            <Label text="PROPRIÉTAIRE" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #bdc3c7;" />
+                            
+                            <GridPane hgap="15" vgap="15">
+                                <columnConstraints>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="60" />
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="40" />
+                                </columnConstraints>
+                                
+                                <VBox spacing="5" GridPane.columnIndex="0">
+                                    <Label text="Nom Complet" style="-fx-text-fill: #7f8c8d;" />
+                                    <TextField fx:id="proprietaireNomField" style="-fx-background-color: #f8f9fa; -fx-border-color: #e0e0e0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 8;" />
+                                </VBox>
+                                <VBox spacing="5" GridPane.columnIndex="1">
+                                    <Label text="Téléphone" style="-fx-text-fill: #7f8c8d;" />
+                                    <TextField fx:id="proprietaireTelephoneField" style="-fx-background-color: #f8f9fa; -fx-border-color: #e0e0e0; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 8;" />
+                                </VBox>
+                            </GridPane>
+                        </VBox>
+                        
+                        <!-- Zone cachée mais nécessaire pour le controller -->
+                        <ComboBox fx:id="zoneCombo" visible="false" managed="false" />
+                        <Label fx:id="ticketTimeLabel" visible="false" managed="false" />
+
+                    </VBox>
+                </content>
+            </ScrollPane>
+
+            <!-- Actions -->
+            <HBox spacing="15" alignment="CENTER_RIGHT" style="-fx-padding: 20 0 0 0;">
+                <Button text="Réinitialiser" style="-fx-background-color: transparent; -fx-text-fill: #95a5a6; -fx-font-weight: bold; -fx-cursor: hand;" />
+                <Button fx:id="btnProcessEntry" text="VALIDER L'ENTRÉE  ➔" onAction="#handleProcessEntry" 
+                        style="-fx-background-color: linear-gradient(to right, #667eea, #764ba2); -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 12 30; -fx-background-radius: 30; -fx-effect: dropshadow(gaussian, rgba(102,126,234,0.4), 10, 0, 0, 4); -fx-cursor: hand;" />
+            </HBox>
+        </VBox>
+
+        <!-- Colonne Droite: Prévisualisation Ticket -->
+        <VBox HBox.hgrow="ALWAYS" maxWidth="400" spacing="20">
+            <Label text="Prévisualisation du Ticket" style="-fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
+            
+            <VBox style="-fx-background-color: linear-gradient(to bottom, #667eea, #764ba2); -fx-background-radius: 20; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 15, 0, 0, 5);" minHeight="200">
+                <!-- En-tête Ticket -->
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="🎫" style="-fx-font-size: 24px;" />
+                    <VBox>
+                        <Label text="TICKET D'ENTRÉE" style="-fx-text-fill: white; -fx-font-weight: 800; -fx-font-size: 16px;" />
+                        <Label text="Valable pour une sortie" style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 11px;" />
+                    </VBox>
+                </HBox>
+                
+                <Separator style="-fx-opacity: 0.3; -fx-padding: 15 0;" />
+                
+                <!-- Corps Ticket -->
+                <VBox spacing="15" alignment="CENTER">
+                    <Label text="NUMÉRO DE PLAQUE" style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 10px; -fx-font-weight: bold;" />
+                    <Label fx:id="ticketPlateLabel" text="---" style="-fx-text-fill: white; -fx-font-size: 32px; -fx-font-weight: 900; -fx-font-family: 'Monospaced';" />
+                    
+                    <HBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 10; -fx-padding: 10;">
+                        <Label text="SCAN QR SUR TICKET" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+                    </HBox>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS" />
+                
+                <Label text="Une copie PDF sera générée automatiquement" style="-fx-text-fill: rgba(255,255,255,0.5); -fx-font-size: 10px;" alignment="CENTER" maxWidth="Infinity" />
+            </VBox>
+            
+            <!-- Info Box -->
+            <VBox style="-fx-background-color: #e8f5e9; -fx-background-radius: 10; -fx-padding: 15; -fx-border-color: #a5d6a7; -fx-border-radius: 10;">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="💡" />
+                    <Label text="Le Saviez-vous ?" style="-fx-font-weight: bold; -fx-text-fill: #2e7d32;" />
+                </HBox>
+                <Label text="L'attribution de la zone se fait automatiquement en fonction du taux d'occupation." wrapText="true" style="-fx-text-fill: #388e3c; -fx-font-size: 12px; -fx-padding: 5 0 0 0;" />
+            </VBox>
+            
+        </VBox>
+    </HBox>
+</VBox>

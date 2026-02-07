@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background-color: #f8fafc;" 
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.parking.controller.SettingsController">
+    
+    <VBox spacing="25" style="-fx-background-color: #f8fafc;">
+        <padding>
+            <Insets top="30" right="40" bottom="30" left="40"/>
+        </padding>
+
+        <!-- Header -->
+        <VBox spacing="15" style="-fx-background-color: linear-gradient(to right, #64748b 0%, #475569 100%); -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 15, 0, 0, 5);">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label text="⚙️" style="-fx-font-size: 32px;"/>
+                <VBox>
+                    <Label text="PARAMÈTRES DU SYSTÈME" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label text="Configuration globale et préférences" style="-fx-font-size: 14px; -fx-text-fill: rgba(255,255,255,0.9);"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-background-color: transparent;">
+            
+            <!-- GENERAL SETTINGS -->
+            <Tab text="Général">
+                <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 0 10 10 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+                    <Label text="Apparence &amp; Identité" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                    <Separator/>
+                    
+                    <GridPane hgap="20" vgap="15">
+                        <Label text="Nom de l'application :" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="appNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="300" style="-fx-background-color: #f1f5f9; -fx-padding: 8; -fx-background-radius: 5;"/>
+                        
+                        <Label text="Logo de l'application :" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+                        <HBox spacing="15" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <StackPane style="-fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 5;">
+                                <ImageView fx:id="logoPreview" fitWidth="60" fitHeight="60" preserveRatio="true"/>
+                                <Label text="Aperçu" style="-fx-text-fill: #cbd5e1; -fx-font-size: 10px;" StackPane.alignment="BOTTOM_CENTER"/>
+                            </StackPane>
+                            <Button text="Parcourir..." onAction="#handleChangeLogo" style="-fx-background-color: #e2e8f0; -fx-cursor: hand;"/>
+                        </HBox>
+                    </GridPane>
+                    
+                    <HBox alignment="CENTER_RIGHT" style="-fx-padding: 10 0 0 0;">
+                        <Button text="Enregistrer les modifications" onAction="#handleSaveGeneral" 
+                                style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+            <!-- DISPLAY SETTINGS -->
+            <Tab text="Affichage">
+                <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 0 10 10 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+                    <Label text="Personnalisation visuelle" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                    <Separator/>
+                    
+                    <VBox spacing="10">
+                        <Label text="Thème :" style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="themeCombo" prefWidth="200" style="-fx-background-color: #f1f5f9;"/>
+                    </VBox>
+
+                    <VBox spacing="10">
+                        <Label text="Langue :" style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="langCombo" prefWidth="200" style="-fx-background-color: #f1f5f9;"/>
+                    </VBox>
+                    
+                    <HBox alignment="CENTER_RIGHT" style="-fx-padding: 10 0 0 0;">
+                        <Button text="Appliquer" onAction="#handleSaveDisplay" 
+                                style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+            <!-- NOTIFICATIONS SETTINGS -->
+            <Tab text="Notifications">
+                <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 0 10 10 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+                    <Label text="Gestion des alertes" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                    <Separator/>
+                    
+                    <GridPane hgap="20" vgap="15">
+                        <CheckBox text="Activer les notifications par email" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-font-size: 14px;"/>
+                        
+                        <Label text="Email administrateur :" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+                        <TextField promptText="admin@parking.com" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="300" style="-fx-background-color: #f1f5f9; -fx-padding: 8; -fx-background-radius: 5;"/>
+                        
+                        <CheckBox text="Alerte : Parking plein (>90%)" GridPane.columnIndex="0" GridPane.rowIndex="2" selected="true"/>
+                        <CheckBox text="Alerte : Rapport journalier" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    </GridPane>
+                    
+                    <HBox alignment="CENTER_RIGHT" style="-fx-padding: 10 0 0 0;">
+                        <Button text="Sauvegarder" style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+            <!-- SECURITY SETTINGS -->
+            <Tab text="Sécurité">
+                <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 0 10 10 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+                    <Label text="Politique de sécurité" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                    <Separator/>
+                    
+                    <VBox spacing="10">
+                        <CheckBox text="Forcer le changement de mot de passe tous les 30 jours" style="-fx-font-size: 14px;"/>
+                        <CheckBox text="Désactiver les comptes inactifs après 90 jours" selected="true" style="-fx-font-size: 14px;"/>
+                        <CheckBox text="Exiger des mots de passe complexes" selected="true" style="-fx-font-size: 14px;"/>
+                    </VBox>
+                    
+                    <HBox alignment="CENTER_RIGHT" style="-fx-padding: 10 0 0 0;">
+                        <Button text="Mettre à jour la politique" style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </VBox>
+</ScrollPane>

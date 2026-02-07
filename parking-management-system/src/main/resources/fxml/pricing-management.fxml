@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background-color: #f8fafc;" 
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.parking.controller.PricingManagementController">
+    
+    <VBox fx:id="mainContainer" spacing="25" style="-fx-background-color: #f8fafc;">
+        <padding>
+            <Insets top="30" right="40" bottom="30" left="40"/>
+        </padding>
+
+        <!-- HEADER PREMIUM -->
+        <VBox spacing="15" style="-fx-background-color: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -fx-background-radius: 15; -fx-padding: 30; -fx-effect: dropshadow(gaussian, rgba(102,126,234,0.4), 20, 0, 0, 8);">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="💎 TARIFICATION PROFESSIONNELLE" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0, 0, 2);"/>
+                    <Label text="Système de paliers tarifaires conforme aux standards de l'industrie • Synchronisation temps réel" style="-fx-font-size: 14px; -fx-text-fill: rgba(255,255,255,0.95); -fx-font-weight: 600;"/>
+                </VBox>
+                <Button text="➕ Nouveau Palier" onAction="#handleAddTier" 
+                       style="-fx-background-color: #ec4899; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-size: 14px; -fx-effect: dropshadow(three-pass-box, rgba(236,72,153,0.4), 10, 0, 0, 4);"/>
+
+                <Button text="🔄 Actualiser Tout" onAction="#handleRefresh" 
+                       style="-fx-background-color: rgba(255,255,255,0.2); -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-size: 14px;"/>
+            </HBox>
+        </VBox>
+
+        <!-- STATISTICS DASHBOARD -->
+        <GridPane hgap="20" vgap="20">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33.33"/>
+                <ColumnConstraints percentWidth="33.33"/>
+                <ColumnConstraints percentWidth="33.34"/>
+            </columnConstraints>
+
+            <!-- Total Tiers -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 12, 0, 0, 3);" GridPane.columnIndex="0">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="📊" style="-fx-font-size: 36px;"/>
+                    <VBox>
+                        <Label fx:id="totalTiersLabel" text="0" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #667eea;"/>
+                        <Label text="Paliers Configurés" style="-fx-font-size: 13px; -fx-text-fill: #64748b; -fx-font-weight: 600;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Active Tiers -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 12, 0, 0, 3);" GridPane.columnIndex="1">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="✅" style="-fx-font-size: 36px;"/>
+                    <VBox>
+                        <Label fx:id="activeTiersLabel" text="0" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #10b981;"/>
+                        <Label text="Paliers Actifs" style="-fx-font-size: 13px; -fx-text-fill: #64748b; -fx-font-weight: 600;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Sync Status -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 12, 0, 0, 3);" GridPane.columnIndex="2">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="🔄" style="-fx-font-size: 36px;"/>
+                    <VBox>
+                        <Label text="TEMPS RÉEL" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3b82f6;"/>
+                        <Label text="Synchronisation DB" style="-fx-font-size: 13px; -fx-text-fill: #64748b; -fx-font-weight: 600;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </GridPane>
+
+        <!-- FILTERS -->
+        <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+            <Label text="🔍 Filtrer par type:" style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 14px;"/>
+            <ComboBox fx:id="vehicleTypeFilter" prefWidth="250" promptText="Tous les véhicules" style="-fx-background-radius: 8; -fx-font-size: 14px;"/>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <!-- TIERS CONTAINER -->
+        <VBox spacing="15" VBox.vgrow="ALWAYS">
+            <Label text="💰 Configuration des Paliers Tarifaires" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+            <Label text="Chaque type de véhicule peut avoir plusieurs paliers (ex: 0-1h, 1-3h, 3h+) avec des tarifs différents" 
+                   style="-fx-font-size: 13px; -fx-text-fill: #64748b; -fx-wrap-text: true;"/>
+            <FlowPane fx:id="tiersContainer" hgap="20" vgap="20" style="-fx-padding: 10;" VBox.vgrow="ALWAYS"/>
+        </VBox>
+
+        <!-- INFO PANEL -->
+        <VBox spacing="10" style="-fx-background-color: #eff6ff; -fx-background-radius: 12; -fx-padding: 20; -fx-border-color: #3b82f6; -fx-border-width: 2; -fx-border-radius: 12;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="ℹ️" style="-fx-font-size: 24px;"/>
+                <Label text="SYSTÈME PROFESSIONNEL" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1e40af;"/>
+            </HBox>
+            <Label text="• Tarification par paliers (tiered pricing) - différents taux selon la durée" 
+                   style="-fx-font-size: 13px; -fx-text-fill: #1e40af; -fx-wrap-text: true;"/>
+            <Label text="• Plafond journalier automatique - protection contre les montants excessifs" 
+                   style="-fx-font-size: 13px; -fx-text-fill: #1e40af; -fx-wrap-text: true;"/>
+            <Label text="• Période de grâce de 15 minutes - stationnement court gratuit" 
+                   style="-fx-font-size: 13px; -fx-text-fill: #1e40af; -fx-wrap-text: true;"/>
+            <Label text="• Synchronisation temps réel avec la base de données MySQL" 
+                   style="-fx-font-size: 13px; -fx-text-fill: #1e40af; -fx-wrap-text: true;"/>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.parking.controller.PricingTierFormController"
+      spacing="20" style="-fx-background-color: #f8fafc; -fx-padding: 30;">
+
+    <!-- HEADER AVEC BOUTON FERMER -->
+    <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #2563eb; -fx-background-radius: 8; -fx-padding: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 2);">
+        <VBox spacing="2" HBox.hgrow="ALWAYS">
+            <Label text="⚙️ Configuration Tarif" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Modifier les paramètres" style="-fx-font-size: 12px; -fx-text-fill: #e0e7ff;"/>
+        </VBox>
+        <Button text="✕" onAction="#handleCancel" 
+                style="-fx-background-color: rgba(255,255,255,0.2); -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 50; -fx-cursor: hand; -fx-min-width: 32; -fx-min-height: 32;"/>
+    </HBox>
+
+    <!-- FORM CONTAINER -->
+    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+        <VBox spacing="20" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+            
+            <!-- Type de véhicule -->
+            <VBox spacing="8">
+                <Label text="🚗 Type de Véhicule *" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #1e293b;"/>
+                <ComboBox fx:id="vehicleTypeCombo" prefWidth="400" promptText="Sélectionner un type" 
+                         style="-fx-font-size: 13px;"/>
+            </VBox>
+
+            <!-- Nom du palier -->
+            <VBox spacing="8">
+                <Label text="📝 Nom du Palier *" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #1e293b;"/>
+                <TextField fx:id="tierNameField" promptText="Ex: Voiture - Première heure" 
+                          style="-fx-font-size: 13px;" prefWidth="400"/>
+                <Label text="Nom descriptif pour identifier ce palier" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+            </VBox>
+
+            <!-- Durée -->
+            <VBox spacing="8">
+                <Label text="⏱️ Plage de Durée (minutes)" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #1e293b;"/>
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="De:" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                        <Spinner fx:id="durationFromSpinner" prefWidth="120" editable="true"/>
+                    </VBox>
+                    <Label text="→" style="-fx-font-size: 20px; -fx-text-fill: #3b82f6;"/>
+                    <VBox spacing="5">
+                        <Label text="À:" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                        <Spinner fx:id="durationToSpinner" prefWidth="120" editable="true"/>
+                    </VBox>
+                    <CheckBox fx:id="unlimitedCheckBox" text="♾️ Illimité" style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+                </HBox>
+                <Label text="Exemple: De 0 à 60 minutes = première heure" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+            </VBox>
+
+            <!-- Tarif -->
+            <VBox spacing="8">
+                <Label text="💰 Tarification *" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #1e293b;"/>
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="Montant (GNF):" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                        <TextField fx:id="rateAmountField" promptText="5000" prefWidth="150" style="-fx-font-size: 13px;"/>
+                    </VBox>
+                    <VBox spacing="5">
+                        <Label text="Type:" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                        <ComboBox fx:id="rateTypeCombo" prefWidth="180" style="-fx-font-size: 13px;"/>
+                    </VBox>
+                </HBox>
+                <Label text="FLAT = Forfait fixe | HOURLY = Prix par heure" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+            </VBox>
+
+            <!-- Plafond journalier -->
+            <VBox spacing="8">
+                <Label text="📊 Plafond Journalier (optionnel)" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #1e293b;"/>
+                <TextField fx:id="dailyMaxField" promptText="25000" prefWidth="200" style="-fx-font-size: 13px;"/>
+                <Label text="Prix maximum par jour (laissez vide si aucun plafond)" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+            </VBox>
+
+            <!-- Période de grâce -->
+            <VBox spacing="8">
+                <Label text="🎁 Période de Grâce" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #1e293b;"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Spinner fx:id="gracePeriodSpinner" prefWidth="100" editable="true"/>
+                    <Label text="minutes gratuites" style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+                </HBox>
+                <Label text="Durée de stationnement gratuit (standard: 15 min)" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+            </VBox>
+
+            <!-- Priorité -->
+            <VBox spacing="8">
+                <Label text="🔢 Priorité" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #1e293b;"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Spinner fx:id="prioritySpinner" prefWidth="100" editable="true"/>
+                    <Label text="(ordre d'application: 1 = premier)" style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+                </HBox>
+            </VBox>
+
+            <!-- Actif -->
+            <VBox spacing="8">
+                <CheckBox fx:id="activeCheckBox" text="✅ Palier actif" 
+                         style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #10b981;"/>
+                <Label text="Décochez pour désactiver temporairement ce palier" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+            </VBox>
+
+            <!-- BUTTONS (INTÉGRÉS AU SCROLL POUR ÊTRE TOUJOURS ACCESSIBLES) -->
+            <HBox spacing="15" alignment="CENTER" style="-fx-padding: 30 0 20 0;">
+                <Button fx:id="saveButton" text="✅ SAUVEGARDER LES MODIFICATIONS" onAction="#handleSave" 
+                       style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px; -fx-padding: 15 30; -fx-background-radius: 8; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(16,185,129,0.4), 10, 0, 0, 4);"/>
+                
+                <Button fx:id="cancelButton" text="❌ Annuler" onAction="#handleCancel" 
+                       style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 15 20; -fx-background-radius: 8; -fx-cursor: hand;"/>
+            </HBox>
+
+        </VBox>
+    </ScrollPane>
+</VBox>

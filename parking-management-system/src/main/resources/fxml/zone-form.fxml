@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane style="-fx-background-color: transparent;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.parking.controller.ZoneFormController">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- Main Card -->
+    <VBox spacing="0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 15, 0, 0, 4); -fx-min-width: 400;">
+        
+        <!-- Header -->
+        <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: linear-gradient(to right, #10b981, #059669); -fx-background-radius: 15 15 0 0; -fx-padding: 20;">
+            <Label text="🏗️" style="-fx-font-size: 24px; -fx-text-fill: white;"/>
+            <VBox>
+                <Label text="Nouvelle Zone" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Label text="Configurez une nouvelle zone de parking" style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.8);"/>
+            </VBox>
+        </HBox>
+
+        <!-- Content -->
+        <VBox spacing="20" style="-fx-padding: 25;">
+            <VBox spacing="5">
+                <Label text="Nom de la zone" style="-fx-font-weight: bold; -fx-text-fill: #475569;"/>
+                <TextField fx:id="nameField" promptText="Ex: Zone Nord, Niveau 1..." style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-padding: 10; -fx-border-width: 0;"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Capacité totale" style="-fx-font-weight: bold; -fx-text-fill: #475569;"/>
+                <TextField fx:id="capacityField" promptText="Ex: 50" style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-padding: 10; -fx-border-width: 0;"/>
+            </VBox>
+        </VBox>
+
+        <!-- Footer -->
+        <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-background-color: #f8fafc; -fx-background-radius: 0 0 15 15; -fx-padding: 20; -fx-border-color: #e2e8f0; -fx-border-width: 1 0 0 0;">
+            <Button text="Annuler" onAction="#handleCancel" 
+                    style="-fx-background-color: white; -fx-text-fill: #64748b; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10 20; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            
+            <Button text="Créer la zone" onAction="#handleSave" 
+                    style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 10 20; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, rgba(16,185,129,0.4), 10, 0, 0, 4); -fx-cursor: hand;"/>
+        </HBox>
+
+    </VBox>
+</StackPane>

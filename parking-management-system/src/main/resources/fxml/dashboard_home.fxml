@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.chart.AreaChart?>
+<?import java.lang.String?>
+
+<ScrollPane fitToWidth="true" fitToHeight="true" styleClass="dashboard-scroll" 
+            stylesheets="@../css/dashboard-premium.css"
+            xmlns="http://javafx.com/javafx" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.parking.controller.DashboardHomeController">
+    <VBox spacing="25" styleClass="content-area">
+        <padding>
+            <Insets top="30" right="40" bottom="30" left="40"/>
+        </padding>
+
+        <!-- ============================================ -->
+        <!-- HEADER PREMIUM avec titre et filtres -->
+        <!-- ============================================ -->
+        <!-- ============================================ -->
+        <!-- HEADER PREMIUM avec titre et filtres -->
+        <!-- ============================================ -->
+        <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: linear-gradient(to right, #8b5cf6, #6366f1); -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.3), 15, 0, 0, 5); -fx-padding: 25;">
+            <VBox spacing="5">
+                <Label text="📊 Tableau de Bord Premium" 
+                       style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Vue d'ensemble et statistiques en temps réel" 
+                           style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 14px;"/>
+                    <Label fx:id="lastUpdateLabel" text="• Dernière mise à jour: --:--" 
+                           style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 12px; -fx-font-style: italic;"/>
+                </HBox>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <!-- Filtres de période -->
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Label text="Période:" 
+                       style="-fx-font-size: 14px; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="periodFilter" promptText="Sélectionner" prefWidth="150" 
+                          style="-fx-background-color: rgba(255,255,255,0.2); -fx-text-fill: white; -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.3); -fx-border-radius: 8;"
+                          onAction="#handlePeriodChange"/>
+                
+                <!-- DatePickers pour période personnalisée -->
+                <DatePicker fx:id="startDatePicker" promptText="Date début" prefWidth="140" 
+                            visible="false" managed="false" onAction="#handleCustomDateChange"/>
+                <DatePicker fx:id="endDatePicker" promptText="Date fin" prefWidth="140" 
+                            visible="false" managed="false" onAction="#handleCustomDateChange"/>
+                
+                <Button fx:id="refreshButton" text="🔄 Actualiser" onAction="#handleRefresh" 
+                        style="-fx-background-color: white; -fx-text-fill: #6366f1; -fx-font-weight: bold; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 1); -fx-cursor: hand;"
+                        styleClass="" />
+            </HBox>
+        </HBox>
+
+        <!-- ============================================ -->
+        <!-- CARTES STATISTIQUES PREMIUM (4 cartes) -->
+        <!-- ============================================ -->
+        <GridPane hgap="25" vgap="25">
+            <children>
+                <!-- Carte 1: Places Libres (Vert) -->
+                <VBox fx:id="freeSpotsCard" alignment="CENTER" spacing="8"
+                      GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <styleClass>
+                        <String fx:value="stat-card"/>
+                        <String fx:value="card-green"/>
+                    </styleClass>
+                    <Label fx:id="freeSpotsLabel" text="--" styleClass="stat-value"/>
+                    <Label text="Places Libres" styleClass="stat-label"/>
+                    <Label fx:id="freeTrendLabel" text="" styleClass="trend-indicator"/>
+                </VBox>
+                
+                <!-- Carte 2: Places Occupées (Rouge) -->
+                <VBox fx:id="occupiedSpotsCard" alignment="CENTER" spacing="8"
+                      GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <styleClass>
+                        <String fx:value="stat-card"/>
+                        <String fx:value="card-red"/>
+                    </styleClass>
+                    <Label fx:id="occupiedSpotsLabel" text="--" styleClass="stat-value"/>
+                    <Label text="Places Occupées" styleClass="stat-label"/>
+                    <Label fx:id="occupiedTrendLabel" text="" styleClass="trend-indicator"/>
+                </VBox>
+                
+                <!-- Carte 3: Véhicules Actuels (Bleu) -->
+                <VBox fx:id="activeVehiclesCard" alignment="CENTER" spacing="8"
+                      GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <styleClass>
+                        <String fx:value="stat-card"/>
+                        <String fx:value="card-blue"/>
+                    </styleClass>
+                    <Label fx:id="activeVehiclesLabel" text="--" styleClass="stat-value"/>
+                    <Label text="Véhicules Actuels" styleClass="stat-label"/>
+                    <Label fx:id="vehiclesTrendLabel" text="" styleClass="trend-indicator"/>
+                </VBox>
+                
+                <!-- Carte 4: Recettes Période (Orange/Rose) -->
+                <VBox fx:id="revenueCard" alignment="CENTER" spacing="8"
+                      GridPane.columnIndex="3" GridPane.rowIndex="0">
+                    <styleClass>
+                        <String fx:value="stat-card"/>
+                        <String fx:value="card-orange"/>
+                    </styleClass>
+                    <Label fx:id="dailyRevenueLabel" text="-- GNF" 
+                           style="-fx-font-size: 38px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label text="Recettes Période" styleClass="stat-label"/>
+                    <Label fx:id="revenueTrendLabel" text="" styleClass="trend-indicator"/>
+                </VBox>
+            </children>
+        </GridPane>
+
+        <!-- ============================================ -->
+        <!-- SECTION GRAPHIQUES PRINCIPAUX (2x2) -->
+        <!-- ============================================ -->
+        <GridPane hgap="25" vgap="25">
+            <children>
+                <!-- Graphique 1: Revenus par Heure -->
+                <VBox GridPane.columnIndex="0" GridPane.rowIndex="0" 
+                      styleClass="chart-container" spacing="10" 
+                      prefWidth="600" prefHeight="350">
+                    <Label text="📈 Revenus par Heure (24h)" styleClass="chart-title"/>
+                    <LineChart fx:id="hourlyRevenueChart" VBox.vgrow="ALWAYS" 
+                               legendVisible="false" animated="true">
+                        <xAxis>
+                            <CategoryAxis label="Heure"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Revenus (GNF)"/>
+                        </yAxis>
+                    </LineChart>
+                </VBox>
+                
+                <!-- Graphique 2: Occupation par Zone -->
+                <VBox GridPane.columnIndex="1" GridPane.rowIndex="0" 
+                      styleClass="chart-container" spacing="10" 
+                      prefWidth="600" prefHeight="350">
+                    <Label text="📊 Occupation par Zone" styleClass="chart-title"/>
+                    <BarChart fx:id="occupationChart" VBox.vgrow="ALWAYS" 
+                              legendVisible="true" animated="true">
+                        <xAxis>
+                            <CategoryAxis label="Zone"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Nombre de places"/>
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+                
+                <!-- Graphique 3: Distribution Types Véhicules -->
+                <VBox GridPane.columnIndex="0" GridPane.rowIndex="1" 
+                      styleClass="chart-container" spacing="10" 
+                      prefWidth="600" prefHeight="350">
+                    <Label text="🚗 Distribution par Type de Véhicule" styleClass="chart-title"/>
+                    <PieChart fx:id="vehicleTypeChart" VBox.vgrow="ALWAYS" 
+                              legendVisible="true" animated="true"/>
+                </VBox>
+                
+                <!-- Graphique 4: Tendance Hebdomadaire -->
+                <VBox GridPane.columnIndex="1" GridPane.rowIndex="1" 
+                      styleClass="chart-container" spacing="10" 
+                      prefWidth="600" prefHeight="350">
+                    <Label text="📅 Évolution des Revenus" styleClass="chart-title"/>
+                    <AreaChart fx:id="revenueTrendChart" VBox.vgrow="ALWAYS" 
+                               legendVisible="true" animated="true">
+                        <xAxis>
+                            <CategoryAxis label="Date"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Revenus (GNF)"/>
+                        </yAxis>
+                    </AreaChart>
+                </VBox>
+            </children>
+        </GridPane>
+
+        <!-- ============================================ -->
+        <!-- PANNEAU ANALYTICS AVANCÉS -->
+        <!-- ============================================ -->
+        <VBox styleClass="chart-container" spacing="20">
+            <Label text="📋 Statistiques Détaillées" styleClass="chart-title"/>
+            
+            <GridPane hgap="40" vgap="20">
+                <children>
+                    <!-- KPI 1: Durée Moyenne -->
+                    <VBox GridPane.columnIndex="0" GridPane.rowIndex="0" spacing="5">
+                        <Label text="⏱️ Durée Moyenne" 
+                               style="-fx-text-fill: #64748b; -fx-font-size: 13px; -fx-font-weight: 600;"/>
+                        <Label fx:id="avgDurationLabel" text="-- min" 
+                               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #667eea;"/>
+                    </VBox>
+                    
+                    <!-- KPI 2: Taux d'Occupation -->
+                    <VBox GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="5">
+                        <Label text="📊 Taux d'Occupation" 
+                               style="-fx-text-fill: #64748b; -fx-font-size: 13px; -fx-font-weight: 600;"/>
+                        <Label fx:id="occupationRateLabel" text="-- %" 
+                               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #10b981;"/>
+                    </VBox>
+                    
+                    <!-- KPI 3: Heure de Pointe -->
+                    <VBox GridPane.columnIndex="2" GridPane.rowIndex="0" spacing="5">
+                        <Label text="🔥 Heure de Pointe" 
+                               style="-fx-text-fill: #64748b; -fx-font-size: 13px; -fx-font-weight: 600;"/>
+                        <Label fx:id="peakHourLabel" text="--h" 
+                               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #f59e0b;"/>
+                    </VBox>
+                    
+                    <!-- KPI 4: Type le Plus Fréquent -->
+                    <VBox GridPane.columnIndex="3" GridPane.rowIndex="0" spacing="5">
+                        <Label text="🚙 Type le Plus Fréquent" 
+                               style="-fx-text-fill: #64748b; -fx-font-size: 13px; -fx-font-weight: 600;"/>
+                        <Label fx:id="mostCommonTypeLabel" text="--" 
+                               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #ef4444;"/>
+                    </VBox>
+                </children>
+            </GridPane>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <!-- Boutons d'Export -->
+            <HBox spacing="15" alignment="CENTER">
+                <Button text="📄 Exporter PDF" onAction="#handleExportPDF" 
+                        styleClass="btn-primary" 
+                        style="-fx-background-color: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); 
+                               -fx-font-size: 13px; -fx-padding: 10 20;"/>
+                <Button text="📊 Exporter Excel" onAction="#handleExportExcel" 
+                        styleClass="btn-success" 
+                        style="-fx-font-size: 13px; -fx-padding: 10 20;"/>
+                <Button fx:id="fullscreenButton" text="🖥️ Plein Écran" onAction="#handleFullscreen"
+                        styleClass="btn-primary"
+                        style="-fx-font-size: 13px; -fx-padding: 10 20;"/>
+            </HBox>
+        </VBox>
+
+        <!-- ============================================ -->
+        <!-- TOP 3 ZONES PERFORMANTES -->
+        <!-- ============================================ -->
+        <VBox styleClass="chart-container" spacing="15">
+            <Label text="🏆 Top 3 Zones Performantes" styleClass="chart-title"/>
+            
+            <GridPane fx:id="topZonesGrid" hgap="20" vgap="15">
+                <!-- Les zones seront ajoutées dynamiquement par le controller -->
+            </GridPane>
+        </VBox>
+
+        <!-- Message Info -->
+        <Label fx:id="infoLabel" 
+               text="💡 Les données se rafraîchissent automatiquement toutes les 30 secondes" 
+               style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d; -fx-font-style: italic; -fx-padding: 10 0 0 0;"/>
+    </VBox>
+</ScrollPane>

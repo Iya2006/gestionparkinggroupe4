@@ -1,0 +1,340 @@
+/* ============================================
+   PREMIUM USER MANAGEMENT STYLES
+   Design moderne et professionnel
+   ============================================ */
+
+/* Container principal */
+.user-container {
+    -fx-background-color: #f8fafc;
+    background-color: #f8fafc;
+    -fx-padding: 30;
+    padding: 30;
+}
+
+/* Header Section */
+.user-header {
+    -fx-background-color: linear-gradient(to right, #8b5cf6 0%, #6366f1 100%);
+    background-color: linear-gradient(to right, #8b5cf6 0%, #6366f1 100%);
+    -fx-background-radius: 15;
+    -fx-padding: 25;
+    padding: 25;
+    -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.3), 15, 0, 0, 5);
+}
+
+.user-title {
+    -fx-font-size: 28px;
+    font-size: 28px;
+    -fx-font-weight: bold;
+    font-weight: bold;
+    -fx-text-fill: white;
+    color: white;
+}
+
+/* Stats Cards */
+.user-stat-card {
+    -fx-background-color: white;
+    background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 20;
+    padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 10, 0, 0, 2);
+    -fx-cursor: hand;
+    cursor: hand;
+}
+
+.user-stat-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.3), 15, 0, 0, 5);
+    -fx-scale-y: 1.02;
+    -fx-scale-x: 1.02;
+}
+
+/* User Cards */
+.user-card {
+    -fx-background-color: white;
+    background-color: white;
+    -fx-background-radius: 15;
+    -fx-padding: 25;
+    padding: 25;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 12, 0, 0, 3);
+    -fx-cursor: hand;
+    cursor: hand;
+}
+
+.user-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.4), 20, 0, 0, 8);
+    -fx-translate-y: -3;
+}
+
+/* Avatar Styles */
+.user-avatar {
+    -fx-background-radius: 50%;
+    -fx-min-width: 60px;
+    min-width: 60px;
+    -fx-min-height: 60px;
+    min-height: 60px;
+    -fx-max-width: 60px;
+    max-width: 60px;
+    -fx-max-height: 60px;
+    max-height: 60px;
+    -fx-alignment: center;
+    -fx-font-size: 24px;
+    font-size: 24px;
+    -fx-font-weight: bold;
+    font-weight: bold;
+    -fx-text-fill: white;
+    color: white;
+}
+
+.avatar-admin {
+    -fx-background-color: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+    background-color: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+}
+
+.avatar-caissier {
+    -fx-background-color: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    background-color: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.avatar-gestionnaire {
+    -fx-background-color: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    background-color: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+/* Role Badges */
+.role-badge {
+    -fx-background-radius: 20;
+    -fx-padding: 5 15;
+    padding: 5 15;
+    -fx-font-size: 11px;
+    font-size: 11px;
+    -fx-font-weight: bold;
+    font-weight: bold;
+}
+
+.role-admin {
+    -fx-background-color: #ede9fe;
+    background-color: #ede9fe;
+    -fx-text-fill: #6d28d9;
+    color: #6d28d9;
+}
+
+.role-caissier {
+    -fx-background-color: #dbeafe;
+    background-color: #dbeafe;
+    -fx-text-fill: #1e40af;
+    color: #1e40af;
+}
+
+.role-gestionnaire {
+    -fx-background-color: #d1fae5;
+    background-color: #d1fae5;
+    -fx-text-fill: #065f46;
+    color: #065f46;
+}
+
+/* Status Badges */
+.status-badge {
+    -fx-background-radius: 20;
+    -fx-padding: 6 16;
+    padding: 6 16;
+    -fx-font-size: 11px;
+    font-size: 11px;
+    -fx-font-weight: bold;
+    font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 5, 0, 0, 2);
+}
+
+.status-actif {
+    -fx-background-color: #10b981;
+    background-color: #10b981;
+    -fx-text-fill: white;
+    color: white;
+}
+
+.status-inactif {
+    -fx-background-color: #94a3b8;
+    background-color: #94a3b8;
+    -fx-text-fill: white;
+    color: white;
+}
+
+.status-suspendu {
+    -fx-background-color: #f59e0b;
+    background-color: #f59e0b;
+    -fx-text-fill: white;
+    color: white;
+}
+
+/* User Info */
+.user-name {
+    -fx-font-size: 20px;
+    font-size: 20px;
+    -fx-font-weight: bold;
+    font-weight: bold;
+    -fx-text-fill: #1e293b;
+    color: #1e293b;
+}
+
+.user-username {
+    -fx-font-size: 14px;
+    font-size: 14px;
+    -fx-text-fill: #64748b;
+    color: #64748b;
+    -fx-font-style: italic;
+    font-style: italic;
+}
+
+.user-role-label {
+    -fx-font-size: 13px;
+    font-size: 13px;
+    -fx-text-fill: #475569;
+    color: #475569;
+    -fx-font-weight: 600;
+    font-weight: 600;
+}
+
+.user-last-login {
+    -fx-font-size: 12px;
+    font-size: 12px;
+    -fx-text-fill: #94a3b8;
+    color: #94a3b8;
+}
+
+/* Action Buttons */
+.user-action-btn {
+    -fx-background-radius: 8;
+    -fx-padding: 10 20;
+    padding: 10 20;
+    -fx-font-size: 13px;
+    font-size: 13px;
+    -fx-font-weight: bold;
+    font-weight: bold;
+    -fx-cursor: hand;
+    cursor: hand;
+}
+
+.btn-user-edit {
+    -fx-background-color: #3b82f6;
+    background-color: #3b82f6;
+    -fx-text-fill: white;
+    color: white;
+}
+
+.btn-user-edit:hover {
+    -fx-background-color: #2563eb;
+    background-color: #2563eb;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.4), 10, 0, 0, 3);
+}
+
+.btn-user-reset {
+    -fx-background-color: #f59e0b;
+    background-color: #f59e0b;
+    -fx-text-fill: white;
+    color: white;
+}
+
+.btn-user-reset:hover {
+    -fx-background-color: #d97706;
+    background-color: #d97706;
+    -fx-effect: dropshadow(gaussian, rgba(245, 158, 11, 0.4), 10, 0, 0, 3);
+}
+
+.btn-user-toggle {
+    -fx-background-color: #8b5cf6;
+    background-color: #8b5cf6;
+    -fx-text-fill: white;
+    color: white;
+}
+
+.btn-user-toggle:hover {
+    -fx-background-color: #7c3aed;
+    background-color: #7c3aed;
+    -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.4), 10, 0, 0, 3);
+}
+
+.btn-user-delete {
+    -fx-background-color: #ef4444;
+    background-color: #ef4444;
+    -fx-text-fill: white;
+    color: white;
+}
+
+.btn-user-delete:hover {
+    -fx-background-color: #dc2626;
+    background-color: #dc2626;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.4), 10, 0, 0, 3);
+}
+
+/* Filter Bar */
+.user-filter-bar {
+    -fx-background-color: white;
+    background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 20;
+    padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 8, 0, 0, 2);
+}
+
+/* Search Field */
+.user-search-field {
+    -fx-background-color: #f1f5f9;
+    background-color: #f1f5f9;
+    -fx-background-radius: 10;
+    -fx-padding: 12 20;
+    padding: 12 20;
+    -fx-font-size: 14px;
+    font-size: 14px;
+    -fx-border-width: 0;
+    border-width: 0;
+}
+
+.user-search-field:focused {
+    -fx-background-color: white;
+    background-color: white;
+    -fx-border-color: #8b5cf6;
+    border-color: #8b5cf6;
+    -fx-border-width: 2;
+    border-width: 2;
+    -fx-border-radius: 10;
+    border-radius: 10;
+}
+
+/* Add Button */
+.btn-add-user {
+    -fx-background-color: linear-gradient(to right, #8b5cf6 0%, #6366f1 100%);
+    background-color: linear-gradient(to right, #8b5cf6 0%, #6366f1 100%);
+    -fx-text-fill: white;
+    color: white;
+    -fx-font-size: 15px;
+    font-size: 15px;
+    -fx-font-weight: bold;
+    font-weight: bold;
+    -fx-padding: 15 30;
+    padding: 15 30;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+    cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.3), 12, 0, 0, 4);
+}
+
+.btn-add-user:hover {
+    -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.5), 18, 0, 0, 6);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+/* Online Indicator */
+.online-indicator {
+    -fx-background-color: #10b981;
+    background-color: #10b981;
+    -fx-background-radius: 50%;
+    -fx-min-width: 12px;
+    min-width: 12px;
+    -fx-min-height: 12px;
+    min-height: 12px;
+    -fx-max-width: 12px;
+    max-width: 12px;
+    -fx-max-height: 12px;
+    max-height: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.5), 5, 0, 0, 0);
+}

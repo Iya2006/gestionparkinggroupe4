@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.parking.controller.LoginController">
+    <children>
+        <!-- Fond avec dégradé -->
+        <VBox alignment="CENTER" spacing="30.0" style="-fx-background-color: linear-gradient(to bottom, #1e3c72, #2a5298);" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <padding>
+                <Insets bottom="50.0" left="50.0" right="50.0" top="50.0" />
+            </padding>
+
+            <!-- Logo / Titre -->
+            <VBox alignment="CENTER" spacing="15.0">
+                <ImageView fitHeight="80.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                      <!--  <fx:reference source="$icon.png" />  Remplace par ton logo si tu as /images/logo.png -->
+                    </image>
+                </ImageView>
+                <Label style="-fx-text-fill: white;" text="Parking Management System" textAlignment="CENTER">
+                    <font>
+                        <Font name="System Bold" size="28.0" />
+                    </font>
+                </Label>
+                <Label style="-fx-text-fill: #a0d8ff;" text="Connexion à votre compte" />
+            </VBox>
+
+            <!-- Formulaire -->
+            <VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 20, 0, 0, 10);" prefHeight="250.0" prefWidth="400.0">
+                <padding>
+                    <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+                </padding>
+
+                <!-- Identifiant -->
+                <VBox spacing="8.0">
+                    <Label text="Identifiant" style="-fx-font-weight: bold;" />
+                    <TextField fx:id="identifiantField" promptText="ex: admin" prefHeight="40.0" prefWidth="320.0" style="-fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #cccccc;" />
+                </VBox>
+
+                <!-- Mot de passe -->
+                <VBox spacing="8.0">
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Label text="Mot de passe" style="-fx-font-weight: bold;" />
+                    </HBox>
+                    <PasswordField fx:id="passwordField" promptText="••••••••" prefHeight="40.0" prefWidth="320.0" style="-fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #cccccc;" />
+                </VBox>
+
+                <!-- Bouton Connexion -->
+                <Button fx:id="loginButton" mnemonicParsing="false" onAction="#handleLogin" prefHeight="45.0" prefWidth="320.0" style="-fx-background-color: #2a5298; -fx-background-radius: 10; -fx-text-fill: white; -fx-font-size: 16; -fx-font-weight: bold;" text="Se connecter">
+                    <font>
+                        <Font size="16.0" />
+                    </font>
+                </Button>
+
+                <!-- Indicateur de chargement (caché par défaut) -->
+                <HBox fx:id="loadingBox" alignment="CENTER" spacing="10.0" visible="false">
+                    <Label text="Connexion en cours..." style="-fx-text-fill: #666666;" />
+                </HBox>
+            </VBox>
+
+            <!-- Version -->
+            <Label style="-fx-text-fill: #a0d8ff; -fx-font-size: 12;" text="Version 1.0.0 - © Groupe 4" />
+        </VBox>
+    </children>
+</AnchorPane>

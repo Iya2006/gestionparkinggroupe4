@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.text.Font?>
+
+<ScrollPane fitToWidth="true" styleClass="root-pane" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.parking.controller.ReportsController" stylesheets="@../css/reports-statistics.css">
+    
+    <VBox spacing="20" styleClass="main-container">
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
+
+        <!-- HEADER -->
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header-card">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            <VBox spacing="5">
+                <Label text="Rapports &amp; Statistiques" styleClass="page-title"/>
+                <Label fx:id="lblDateRange" text="Selectionnez une période" styleClass="page-subtitle"/>
+            </VBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                 <Button fx:id="btnExportPdf" text="Export PDF" styleClass="btn-action, btn-pdf" />
+                 <Button fx:id="btnExportExcel" text="Export Excel" styleClass="btn-action, btn-excel" />
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <ComboBox fx:id="periodComboBox" prefWidth="150" promptText="Période"/>
+                <DatePicker fx:id="startDatePicker" prefWidth="120" promptText="Début"/>
+                <DatePicker fx:id="endDatePicker" prefWidth="120" promptText="Fin"/>
+                <Button fx:id="btnRefresh" text="Actualiser" styleClass="btn-action"/>
+            </HBox>
+        </HBox>
+
+        <!-- KPI CARDS -->
+        <HBox spacing="20">
+            <VBox styleClass="kpi-card, kpi-blue" HBox.hgrow="ALWAYS">
+                <Label text="Chiffre d'Affaires" styleClass="kpi-title"/>
+                <Label fx:id="lblTotalRevenue" text="0 GNF" styleClass="kpi-value"/>
+            </VBox>
+            <VBox styleClass="kpi-card, kpi-purple" HBox.hgrow="ALWAYS">
+                <Label text="Total Sessions" styleClass="kpi-title"/>
+                <Label fx:id="lblTotalSessions" text="0" styleClass="kpi-value"/>
+            </VBox>
+            <VBox styleClass="kpi-card, kpi-orange" HBox.hgrow="ALWAYS">
+                <Label text="Durée Moyenne" styleClass="kpi-title"/>
+                <Label fx:id="lblAvgDuration" text="0 min" styleClass="kpi-value"/>
+            </VBox>
+            <VBox styleClass="kpi-card, kpi-green" HBox.hgrow="ALWAYS">
+                <Label text="Occupation" styleClass="kpi-title"/>
+                <Label fx:id="lblOccupancy" text="-" styleClass="kpi-value"/>
+            </VBox>
+        </HBox>
+
+        <!-- CHARTS GRID -->
+        <GridPane hgap="20" vgap="20">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+            
+            <!-- Row 1 -->
+            <VBox styleClass="chart-card" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                <Label text="Évolution des Revenus" styleClass="chart-title"/>
+                <LineChart fx:id="chartRevenueEvolution" legendVisible="false" minHeight="250">
+                    <xAxis><CategoryAxis label="Date"/></xAxis>
+                    <yAxis><NumberAxis label="Montant"/></yAxis>
+                </LineChart>
+            </VBox>
+            
+            <VBox styleClass="chart-card" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                <Label text="Revenus par Zone" styleClass="chart-title"/>
+                <BarChart fx:id="chartRevenueByZone" legendVisible="false" minHeight="250">
+                    <xAxis><CategoryAxis label="Zone"/></xAxis>
+                    <yAxis><NumberAxis label="Revenus"/></yAxis>
+                </BarChart>
+            </VBox>
+
+            <!-- Row 2 -->
+            <VBox styleClass="chart-card" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                <Label text="Répartition par Type de Véhicule" styleClass="chart-title"/>
+                <PieChart fx:id="chartRevenueByType" legendVisible="true" minHeight="250"/>
+            </VBox>
+
+            <VBox styleClass="chart-card" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                <Label text="Affluence par Heure (Entrées)" styleClass="chart-title"/>
+                <AreaChart fx:id="chartHourlyTraffic" legendVisible="false" minHeight="250">
+                    <xAxis><CategoryAxis label="Heure"/></xAxis>
+                    <yAxis><NumberAxis label="Nombre"/></yAxis>
+                </AreaChart>
+            </VBox>
+        </GridPane>
+
+        <!-- DATA TABLE -->
+        <VBox styleClass="table-card" VBox.vgrow="ALWAYS">
+            <Label text="Détails des Sessions" styleClass="section-title"/>
+            <TableView fx:id="tableSessions" minHeight="300" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colEntry" text="Entrée" prefWidth="120"/>
+                    <TableColumn fx:id="colExit" text="Sortie" prefWidth="120"/>
+                    <TableColumn fx:id="colPlate" text="Immatriculation" prefWidth="100"/>
+                    <TableColumn fx:id="colZone" text="Zone" prefWidth="80"/>
+                    <TableColumn fx:id="colType" text="Type" prefWidth="100"/>
+                    <TableColumn fx:id="colDuration" text="Durée" prefWidth="80"/>
+                    <TableColumn fx:id="colAmount" text="Montant/Coût" prefWidth="100"/>
+                    <TableColumn fx:id="colStatus" text="Statut" prefWidth="100"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+
+    </VBox>
+</ScrollPane>
